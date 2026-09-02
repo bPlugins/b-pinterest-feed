@@ -39,7 +39,7 @@ if ( ! class_exists( 'KP_PFREE_Admin_Scripts' ) ) {
 		 * Enqueue admin scripts
 		 */
 		public function admin_scripts() {
-			wp_enqueue_style( 'pinterest-free-admin', KP_PFREE_URL . 'admin/assets/css/main.css', array(), KP_PFREE_VERSION );
+			wp_enqueue_style( 'b-pinterest-feed-admin', KP_PFREE_URL . 'admin/assets/css/main.css', array(), KP_PFREE_VERSION );
 		}
 
 	}

@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name:     B Pinterest Feed
- * Description:     You can easily display Pinterest Feed in wordress post, page, widget area and theme template file. 
- * Version:         1.1.1
+ * Plugin Name:  Feeds for Pinterest – Turn Your Boards into a Beautiful Gallery
+ * Description: You can easily display Pinterest Feed in wordress post, page, widget area and theme template file. 
+ * Version: 1.1.4
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain:     pinterest-free
+ * Text Domain:     b-pinterest-feed
  * Domain Path:     /languages
  */
 
@@ -47,15 +47,13 @@ if ( ! function_exists( 'deactivate_pinterest' ) ) {
 register_activation_hook( __FILE__, 'activate_pinterest' );
 register_deactivation_hook( __FILE__, 'deactivate_pinterest' );
 
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/framework/classes/setup.class.php';
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/pinterest-settings.php';
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/pinterest-metaboxs.php';
+
 
 if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 	 
 	class KP_Pinterest_FREE {
 		 
-		public $version = '1.1.1';
+		public $version = '1.1.4';
 		public $pinterest;
 		public $router;
 		protected static $_instance = null;
@@ -75,6 +73,13 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 			$this->instantiate();
 			$this->init_filters();
 			$this->init_actions();
+
+			add_action( 'init', array( $this, 'load_text_domain' ) );
+			add_action( 'init', array( $this, 'load_class' ) );
+		}
+
+		function load_class(){
+			
 		}
 		 
 		function init_filters() {
@@ -84,11 +89,9 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 		}
 		 
 		function init_actions() {
-			add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
 			add_action( 'manage_kpp_pinterest_posts_custom_column', array( $this, 'add_pinterest_extra_column' ), 10, 2 );
 			add_action( 'activated_plugin', array( $this, 'redirect_help_page' ) );
 		}
-
 		 
 		public function define_constants() {
 			$this->define( 'KP_PFREE_VERSION', $this->version );
@@ -96,7 +99,6 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 			$this->define( 'KP_PFREE_URL', plugin_dir_url( __FILE__ ) );
 			$this->define( 'KP_PFREE_BASENAME', plugin_basename( __FILE__ ) );
 		}
-
 		 
 		public function define( $name, $value ) {
 			if ( ! defined( $name ) ) {
@@ -105,13 +107,12 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 		}
 		 
 		public function load_text_domain() {
-			load_plugin_textdomain( 'pinterest-free', false, KP_PFREE_PATH . '/languages' );
+			load_plugin_textdomain( 'b-pinterest-feed', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 		}
-
 		 
 		public function add_pinterest_plugin_action_links( $links, $file ) {
 			if ( KP_PFREE_BASENAME === $file ) {
-				$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', '#', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'pinterest-free' ) );
+				$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', 'https://bplugins.com/products/my-social-feeds/#pricing', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'b-pinterest-feed' ) );
 			}
 
 			return $links;
@@ -119,7 +120,7 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 		 
 		function after_pinterest_free_row_meta( $plugin_meta, $file ) {
 			if ( KP_PFREE_BASENAME === $file ) {
-				$plugin_meta[] = '<a href="#" target="_blank">' . __( 'Live Demo', 'pinterest-free' ) . '</a>';
+				$plugin_meta[] = '<a href="https://bplugins.com/products/my-social-feeds/#demos" target="_blank">' . __( 'Live Demo', 'b-pinterest-feed' ) . '</a>';
 			}
 			return $plugin_meta;
 		}
@@ -153,7 +154,7 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 		}
 		 
 		function add_shortcode_column($defaults) {
-			$defaults['shortcode'] = __( 'Shortcode', 'pinterest-free' );
+			$defaults['shortcode'] = __( 'Shortcode', 'b-pinterest-feed' );
 			return $defaults;
 		}
 		 
@@ -176,8 +177,14 @@ if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
 				exit( wp_redirect( admin_url( 'edit.php?post_type=kpp_pinterest&page=pfree_help' ) ) );
 			}
 		}
-
 	}
-
 	new KP_Pinterest_FREE();
 }
+
+require_once plugin_dir_path( __FILE__ ) . 'admin/views/framework/framework.php';
+require_once plugin_dir_path( __FILE__ ) . 'admin/views/pinterest-settings.php';
+require_once plugin_dir_path( __FILE__ ) . 'admin/views/pinterest-metaboxs.php';
+
+ 
+
+			 

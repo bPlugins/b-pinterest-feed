@@ -1,10 +1,10 @@
-=== B Pinterest Feed – Pinterest Feed Plugin for WP ===
-Contributors: bplugins, shehabulislam, btechnologies
+=== Feeds for Pinterest – Turn Your Boards into a Beautiful Gallery ===
+Contributors: bplugins, shehabulislam
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: pinterest, feed, pinterest feed, photo gallery, image gallery
-Requires at least: 4.5
-Stable tag: 1.1.1
-Tested up to: 6.6.2
+Requires at least: 6.5+
+Stable tag: 1.1.4
+Tested up to: 6.8.3
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -99,18 +99,18 @@ This plugin is actively being developed & improved. We’re far from done and ar
 
 **Uploading in WordPress Dashboard**
 
-* Download pinterest-free.zip
+* Download b-pinterest-feed.zip
 * Navigate to the ‘Add New’ in the plugins dashboard
 * Navigate to the ‘Upload’ area
-* Select pinterest-free.zip from your computer
+* Select b-pinterest-feed.zip from your computer
 * Click ‘Install Now’
 * Activate the plugin in the Plugin dashboard
 
 **Using FTP**
 
-* Download pinterest-free.zip
-* Extract the pinterest-free directory to your computer
-* Upload the pinterest-free directory to the /wp-content/plugins/ directory
+* Download b-pinterest-feed.zip
+* Extract the b-pinterest-feed directory to your computer
+* Upload the b-pinterest-feed directory to the /wp-content/plugins/ directory
 * Activate the plugin in the Plugin dashboard
 
 You will now see the Pinterest menu in your WordPress admin panel.
@@ -131,6 +131,12 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 == Changelog ==
 
+= 1.1.4 - 1 Dec, 2025=
+* condition added;
+
+= 1.1.3 - 23 Nov, 2025 =
+* MiniMasonry and justifiedGallery issues solved;
+
 = 1.1.1 - 3 Oct, 2024 =
 * Good news! The pro features are now available on Freemius.
 
@@ -138,6 +144,12 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 * First Release
 
 == Upgrade Notice ==
+
+= 1.1.4 - 1 Dec, 2025=
+* condition added;
+
+= 1.1.3 - 23 Nov, 2025 =
+* MiniMasonry and justifiedGallery issues solved;
 
 = 1.1.1 - 3 Oct, 2024 =
 * Good news! The pro features are now available on Freemius.

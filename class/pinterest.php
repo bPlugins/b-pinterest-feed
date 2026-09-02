@@ -54,24 +54,24 @@ if ( ! class_exists( 'KP_PFREE_Pinterest' ) ) {
 			$labels = apply_filters(
 				'kp_pinterest_post_type_labels',
 				array(
-					'name'                  => esc_html__( 'Pinterests', 'pinterest-free' ),
-					'singular_name'         => esc_html__( 'Pinterest', 'pinterest-free' ),				
-					'add_new'               => esc_html__( 'Add Pinterest', 'pinterest-free' ),
-					'add_new_item'          => esc_html__( 'Add Pinterest', 'pinterest-free' ),
-					'edit'                  => esc_html__( 'Edit', 'pinterest-free' ),
-					'edit_item'             => esc_html__( 'Edit Pinterest', 'pinterest-free' ),
-					'new_item'              => esc_html__( 'New Pinterest', 'pinterest-free' ),
-					'view_item' 			=> esc_html__( 'View Pinterest Feed', 'pinterest-free' ),
-					'search_items'          => esc_html__( 'Search Pinterests', 'pinterest-free' ),
-					'not_found' 			=> esc_html__( 'Sorry, we couldn\'t find the Pinterest Feed file you are looking for.', 'pinterest-free' )
+					'name'                  => esc_html__( 'Pinterests', 'b-pinterest-feed' ),
+					'singular_name'         => esc_html__( 'Pinterest', 'b-pinterest-feed' ),				
+					'add_new'               => esc_html__( 'Add Pinterest', 'b-pinterest-feed' ),
+					'add_new_item'          => esc_html__( 'Add Pinterest', 'b-pinterest-feed' ),
+					'edit'                  => esc_html__( 'Edit', 'b-pinterest-feed' ),
+					'edit_item'             => esc_html__( 'Edit Pinterest', 'b-pinterest-feed' ),
+					'new_item'              => esc_html__( 'New Pinterest', 'b-pinterest-feed' ),
+					'view_item' 			=> esc_html__( 'View Pinterest Feed', 'b-pinterest-feed' ),
+					'search_items'          => esc_html__( 'Search Pinterests', 'b-pinterest-feed' ),
+					'not_found' 			=> esc_html__( 'Sorry, we couldn\'t find the Pinterest Feed file you are looking for.', 'b-pinterest-feed' )
 				)
 			);
 
 			$args = apply_filters(
 				'kp_pinterest_post_type_args',
 				array(
-					'label'              => esc_html__( 'Pinterest', 'pinterest-free' ),
-					'description'        => esc_html__( 'Pinterest custom post type.', 'pinterest-free' ),
+					'label'              => esc_html__( 'Pinterest', 'b-pinterest-feed' ),
+					'description'        => esc_html__( 'Pinterest custom post type.', 'b-pinterest-feed' ),
 					'taxonomies'         => array(),
 					'public'             => false,
 					'has_archive'        => false,
@@ -87,7 +87,7 @@ if ( ! class_exists( 'KP_PFREE_Pinterest' ) ) {
 					'supports'           => array('title'),
 					'capability_type'    => 'post',
 					'labels'             => $labels,
-					'rewrite' 			 => array( 'slug' => 'pinterest-free' )
+					'rewrite' 			 => array( 'slug' => 'b-pinterest-feed' )
 				)
 			);
 
