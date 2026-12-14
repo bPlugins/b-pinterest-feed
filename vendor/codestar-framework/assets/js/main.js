@@ -1924,8 +1924,8 @@
         $inited.remove();
       }
 
-      // Chosen ajax
-      if ( is_ajax ) {
+      // Chosen ajax (the ajax-chosen library is not shipped in this copy, so fall back to a plain Chosen select)
+      if ( is_ajax && $.fn.CSFAjaxChosen ) {
 
         var set_ajax_options = $.extend({
           data: {
