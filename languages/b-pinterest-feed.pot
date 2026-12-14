@@ -1,0 +1,661 @@
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Feeds for Pinterest – Turn Your Boards into a Beautiful Gallery 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-pinterest-feed\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-14T06:15:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: b-pinterest-feed\n"
+
+#. Plugin Name of the plugin
+#: b-pinterest-feed.php
+msgid "Feeds for Pinterest – Turn Your Boards into a Beautiful Gallery"
+msgstr ""
+
+#. Description of the plugin
+#: b-pinterest-feed.php
+msgid "Display the latest pins of a Pinterest board as a gallery in posts, pages and widgets with a shortcode."
+msgstr ""
+
+#. Author of the plugin
+#: b-pinterest-feed.php
+msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: b-pinterest-feed.php
+msgid "https://bplugins.com"
+msgstr ""
+
+#: b-pinterest-feed.php:88
+msgid "Your Pinterest feeds are shown by My Social Feeds Pro while it is active."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:66
+msgid "Pinterest Feed Help"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:67
+#: includes/admin/class-bpfeed-admin.php:189
+msgid "Help"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:84
+msgid "Feeds for Pinterest"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:85
+msgid "Show the latest pins of a public Pinterest board as a grid, masonry, carousel or justified gallery."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:88
+msgid "Get started"
+msgstr ""
+
+#. translators: %s: "Add Feed" link.
+#: includes/admin/class-bpfeed-admin.php:94
+#, php-format
+msgid "Go to %s."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:95
+msgid "Pinterest → Add Feed"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:99
+msgid "Enter your Pinterest user name and the board, as they appear in the board address: pinterest.com/username/board-name/."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:100
+msgid "Choose a layout and its options, then publish the feed."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:101
+msgid "Copy the shortcode from the Shortcode box and paste it into a post, a page or a Shortcode block."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:104
+msgid "Watch the tutorial on YouTube"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:111
+msgid "Need help?"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:112
+msgid "Ask in the support forum and we will get back to you."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:113
+msgid "Support forum"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:117
+#: includes/admin/class-bpfeed-admin.php:119
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:118
+msgid "Read how every option works."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:123
+msgid "Like this plugin?"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:124
+msgid "Tell other users what you think in a review."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:125
+msgid "Read and write reviews"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:139
+#: includes/admin/class-bpfeed-admin.php:156
+#: includes/admin/class-bpfeed-meta-box.php:309
+#: includes/admin/class-bpfeed-meta-box.php:322
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:169
+#: includes/admin/class-bpfeed-admin.php:170
+msgid "Feed updated."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:171
+msgid "Feed published."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:172
+msgid "Feed saved."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:173
+msgid "Feed submitted."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:174
+msgid "Feed draft updated."
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:194
+msgid "My Social Feeds Pro"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:211
+msgid "Live Demo"
+msgstr ""
+
+#. translators: %s: link to the plugin's reviews on WordPress.org.
+#: includes/admin/class-bpfeed-admin.php:229
+#, php-format
+msgid "Enjoying Feeds for Pinterest? %s"
+msgstr ""
+
+#: includes/admin/class-bpfeed-admin.php:230
+msgid "Share your experience in a review."
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:36
+msgid "Feed Settings"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:67
+msgid "Pinterest user name"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:68
+msgid "The name at the end of your profile address, as in pinterest.com/username/."
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:74
+msgid "Board"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:75
+msgid "The board part of the board address, as in pinterest.com/username/board-name/. The board must be public."
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:81
+msgid "Layout"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:83
+msgid "Grid"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:84
+msgid "Masonry"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:85
+msgid "Carousel"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:86
+#: includes/admin/class-bpfeed-meta-box.php:241
+msgid "Justified"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:94
+msgid "Columns on desktop"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:101
+msgid "Columns on tablet"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:108
+msgid "Columns on mobile"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:117
+msgid "Columns"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:118
+msgid "Fewer columns are used on narrow screens."
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:127
+msgid "Row gap"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:136
+msgid "Column gap"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:147
+msgid "Slides on desktop"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:154
+msgid "Slides on tablet"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:161
+msgid "Slides on mobile"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:168
+msgid "Space between slides"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:177
+msgid "Loop"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:183
+msgid "Mouse wheel"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:189
+msgid "Autoplay"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:195
+msgid "Autoplay delay"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:208
+msgid "Effect"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:209
+msgid "Fade, Flip and Cards show one slide at a time."
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:211
+msgid "Slide"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:212
+msgid "Fade"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:213
+msgid "Flip"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:214
+msgid "Cards"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:223
+msgid "Space between images"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:232
+msgid "Fade images in"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:238
+msgid "Last row"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:240
+msgid "Left aligned"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:242
+msgid "Centered"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:243
+msgid "Right aligned"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:252
+msgid "Image ratio"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:254
+msgid "16:9 Landscape"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:255
+msgid "4:3 Horizontal"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:256
+msgid "1:1 Square"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:257
+msgid "3:4 Vertical"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:258
+msgid "9:16 Portrait"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:265
+msgid "Overlay on hover"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:270
+msgid "Overlay color"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:276
+msgid "Zoom on hover"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:281
+msgid "Border"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:287
+msgid "Border radius"
+msgstr ""
+
+#: includes/admin/class-bpfeed-meta-box.php:323
+msgid "Copy this shortcode and paste it into a post, a page or a Shortcode block."
+msgstr ""
+
+#: includes/admin/class-bpfeed-settings-page.php:35
+msgid "Pinterest Feed Settings"
+msgstr ""
+
+#: includes/admin/class-bpfeed-settings-page.php:36
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-bpfeed-settings-page.php:55
+#: includes/admin/class-bpfeed-settings-page.php:60
+msgid "Lightbox"
+msgstr ""
+
+#: includes/admin/class-bpfeed-settings-page.php:61
+msgid "Open a larger image when a pin is clicked. When this is off, a click opens the image itself."
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:30
+msgid "Pinterest Feeds"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:31
+msgid "Pinterest Feed"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:32
+msgid "Pinterest"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:33
+msgid "All Feeds"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:34
+msgid "Add Feed"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:35
+msgid "Add Pinterest Feed"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:36
+msgid "Edit Pinterest Feed"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:37
+msgid "New Pinterest Feed"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:38
+msgid "Search Pinterest Feeds"
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:39
+msgid "No Pinterest feeds found."
+msgstr ""
+
+#: includes/class-bpfeed-post-type.php:47
+msgid "Pinterest board feeds, shown with a shortcode."
+msgstr ""
+
+#: includes/class-bpfeed-shortcode.php:46
+msgid "This Pinterest board could not be loaded. Check the user name and the board name."
+msgstr ""
+
+#: includes/class-bpfeed-shortcode.php:47
+msgid "This Pinterest board has no pins yet."
+msgstr ""
+
+#: includes/class-bpfeed-shortcode.php:48
+msgid "Close"
+msgstr ""
+
+#: includes/class-bpfeed-shortcode.php:49
+msgid "Previous image"
+msgstr ""
+
+#: includes/class-bpfeed-shortcode.php:50
+msgid "Next image"
+msgstr ""
+
+#: includes/class-bpfeed-shortcode.php:51
+msgid "Image viewer"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:170
+msgid "Error while saving the changes."
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:241
+msgid "Settings successfully imported."
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:253
+#: vendor/codestar-framework/classes/admin-options.class.php:269
+msgid "Default settings restored."
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:340
+msgid "Settings saved."
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:529
+msgid "You have unsaved changes, save your changes!"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:531
+msgid "show all settings"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:533
+msgid "Search..."
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:536
+#: vendor/codestar-framework/classes/admin-options.class.php:659
+msgid "Save"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:536
+#: vendor/codestar-framework/classes/admin-options.class.php:659
+msgid "Saving..."
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:537
+#: vendor/codestar-framework/classes/admin-options.class.php:660
+msgid "Reset Section"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:537
+#: vendor/codestar-framework/classes/admin-options.class.php:660
+msgid "Are you sure to reset this section options?"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:538
+#: vendor/codestar-framework/classes/admin-options.class.php:661
+msgid "Reset All"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:538
+#: vendor/codestar-framework/classes/admin-options.class.php:661
+#: vendor/codestar-framework/classes/metabox-options.class.php:279
+msgid "Reset"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:538
+#: vendor/codestar-framework/classes/admin-options.class.php:661
+msgid "Are you sure you want to reset all settings to default values?"
+msgstr ""
+
+#: vendor/codestar-framework/classes/admin-options.class.php:636
+#: vendor/codestar-framework/classes/metabox-options.class.php:262
+#: vendor/codestar-framework/fields/button_set/button_set.php:57
+#: vendor/codestar-framework/fields/select/select.php:114
+msgid "No data available."
+msgstr ""
+
+#: vendor/codestar-framework/classes/metabox-options.class.php:280
+msgid "update post"
+msgstr ""
+
+#: vendor/codestar-framework/classes/metabox-options.class.php:280
+msgid "Cancel"
+msgstr ""
+
+#: vendor/codestar-framework/classes/setup.class.php:613
+msgid "Are you sure?"
+msgstr ""
+
+#. translators: %s: minimum number of characters to type.
+#: vendor/codestar-framework/classes/setup.class.php:615
+#, php-format
+msgid "Please enter %s or more characters"
+msgstr ""
+
+#: vendor/codestar-framework/classes/setup.class.php:616
+msgid "Searching..."
+msgstr ""
+
+#: vendor/codestar-framework/classes/setup.class.php:617
+msgid "No results found."
+msgstr ""
+
+#: vendor/codestar-framework/classes/setup.class.php:673
+msgid "Oops! Not allowed."
+msgstr ""
+
+#: vendor/codestar-framework/classes/setup.class.php:741
+#: vendor/codestar-framework/classes/setup.class.php:745
+msgid "Field not found!"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:26
+msgid "top"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:27
+msgid "right"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:28
+msgid "bottom"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:29
+msgid "left"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:30
+msgid "all"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:52
+msgid "Solid"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:53
+msgid "Dashed"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:54
+msgid "Dotted"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:55
+msgid "Double"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:56
+msgid "Inset"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:57
+msgid "Outset"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:58
+msgid "Groove"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:59
+msgid "ridge"
+msgstr ""
+
+#: vendor/codestar-framework/fields/border/border.php:60
+msgid "None"
+msgstr ""
+
+#: vendor/codestar-framework/fields/switcher/switcher.php:21
+msgid "On"
+msgstr ""
+
+#: vendor/codestar-framework/fields/switcher/switcher.php:22
+msgid "Off"
+msgstr ""
+
+#: vendor/codestar-framework/functions/actions.php:125
+#: vendor/codestar-framework/functions/actions.php:165
+#: vendor/codestar-framework/functions/actions.php:201
+#: vendor/codestar-framework/functions/actions.php:237
+#: vendor/codestar-framework/functions/actions.php:250
+msgid "Error: You do not have permission to do that."
+msgstr ""
+
+#: vendor/codestar-framework/functions/actions.php:129
+#: vendor/codestar-framework/functions/actions.php:169
+#: vendor/codestar-framework/functions/actions.php:205
+#: vendor/codestar-framework/functions/actions.php:241
+msgid "Error: Invalid nonce verification."
+msgstr ""
+
+#: vendor/codestar-framework/functions/actions.php:173
+msgid "Error: The response is not a valid JSON response."
+msgstr ""
+
+#: vendor/codestar-framework/functions/actions.php:245
+msgid "Error: Invalid term ID."
+msgstr ""
+
+#: vendor/codestar-framework/functions/validate.php:14
+#: vendor/codestar-framework/functions/validate.php:86
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: vendor/codestar-framework/functions/validate.php:32
+#: vendor/codestar-framework/functions/validate.php:106
+msgid "Please enter a valid number."
+msgstr ""
+
+#: vendor/codestar-framework/functions/validate.php:50
+#: vendor/codestar-framework/functions/validate.php:126
+msgid "This field is required."
+msgstr ""
+
+#: vendor/codestar-framework/functions/validate.php:68
+#: vendor/codestar-framework/functions/validate.php:146
+msgid "Please enter a valid URL."
+msgstr ""

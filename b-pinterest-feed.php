@@ -1,190 +1,95 @@
 <?php
 /**
- * Plugin Name:  Feeds for Pinterest – Turn Your Boards into a Beautiful Gallery
- * Description: You can easily display Pinterest Feed in wordress post, page, widget area and theme template file. 
- * Version: 1.1.4
- * Author: bPlugins
- * Author URI: http://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain:     b-pinterest-feed
- * Domain Path:     /languages
+ * Plugin Name:       Feeds for Pinterest – Turn Your Boards into a Beautiful Gallery
+ * Description:       Display the latest pins of a Pinterest board as a gallery in posts, pages and widgets with a shortcode.
+ * Version:           1.2.0
+ * Requires at least: 6.5
+ * Requires PHP:      7.4
+ * Author:            bPlugins
+ * Author URI:        https://bplugins.com
+ * License:           GPLv3 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain:       b-pinterest-feed
+ * Domain Path:       /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
+	exit;
 }
 
-register_activation_hook(__FILE__, function () {
-	if ( is_plugin_active('my-social-feeds/my-social-feeds.php')) {
-		deactivate_plugins('my-social-feeds/my-social-feeds.php');
-	}  
-});
+define( 'BPFEED_VERSION', '1.2.0' );
+define( 'BPFEED_FILE', __FILE__ );
+define( 'BPFEED_DIR', plugin_dir_path( __FILE__ ) );
+define( 'BPFEED_URL', plugin_dir_url( __FILE__ ) );
+define( 'BPFEED_BASENAME', plugin_basename( __FILE__ ) );
 
-if ( ! function_exists( 'activate_pinterest' ) ) {
+require_once BPFEED_DIR . 'includes/class-bpfeed-options.php';
+
+if ( ! class_exists( 'BPFEED_Plugin' ) ) {
 	/**
-	 * The code that runs during plugin activation.
-	 * This action is documented in includes/class-pinterest-activator.php
+	 * Loads the plugin, unless the Pinterest feed of My Social Feeds Pro is running.
 	 */
-	function activate_pinterest() {
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-pinterest-activator.php';
-		Pinterest_Activator::activate();
-	}
-}
+	class BPFEED_Plugin {
 
-if ( ! function_exists( 'deactivate_pinterest' ) ) {
-	/**
-	 * The code that runs during plugin deactivation.
-	 * This action is documented in includes/class-pinterest-deactivator.php
-	 */
-	function deactivate_pinterest() {
-		require_once plugin_dir_path( __FILE__ )
-		 . 'includes/class-pinterest-deactivator.php';
-		Pinterest_Deactivator::deactivate();
-	}
-}
-
-register_activation_hook( __FILE__, 'activate_pinterest' );
-register_deactivation_hook( __FILE__, 'deactivate_pinterest' );
-
-
-
-if ( ! class_exists( 'KP_Pinterest_FREE' ) ) {
-	 
-	class KP_Pinterest_FREE {
-		 
-		public $version = '1.1.4';
-		public $pinterest;
-		public $router;
-		protected static $_instance = null;
-		 
-		public static function instance() {
-			if ( is_null( self::$_instance ) ) {
-				self::$_instance = new self();
-			}
-			return self::$_instance;
-		}
-		 
-		function __construct() {
-			
-			$this->define_constants();
-			spl_autoload_register( array( $this, 'autoload' ) );
-			$this->includes();
-			$this->instantiate();
-			$this->init_filters();
-			$this->init_actions();
-
-			add_action( 'init', array( $this, 'load_text_domain' ) );
-			add_action( 'init', array( $this, 'load_class' ) );
+		/**
+		 * Hooks the loader.
+		 */
+		public static function init() {
+			add_action( 'plugins_loaded', array( __CLASS__, 'load' ) );
 		}
 
-		function load_class(){
-			
+		/**
+		 * My Social Feeds Pro ships its own copy of this feed (same post type and shortcode).
+		 * While that copy runs, this plugin stands aside so feeds are not handled twice.
+		 *
+		 * @return bool
+		 */
+		public static function pro_is_running() {
+			return class_exists( 'KP_Pinterest_FREE', false );
 		}
-		 
-		function init_filters() {
-			add_filter( 'plugin_action_links', array( $this, 'add_pinterest_plugin_action_links' ), 10, 2 );
-			add_filter( 'manage_kpp_pinterest_posts_columns', array( $this, 'add_shortcode_column' ),10 );
-			add_filter( 'plugin_row_meta', array( $this, 'after_pinterest_free_row_meta' ), 10, 4 );
-		}
-		 
-		function init_actions() {
-			add_action( 'manage_kpp_pinterest_posts_custom_column', array( $this, 'add_pinterest_extra_column' ), 10, 2 );
-			add_action( 'activated_plugin', array( $this, 'redirect_help_page' ) );
-		}
-		 
-		public function define_constants() {
-			$this->define( 'KP_PFREE_VERSION', $this->version );
-			$this->define( 'KP_PFREE_PATH', plugin_dir_path( __FILE__ ) );
-			$this->define( 'KP_PFREE_URL', plugin_dir_url( __FILE__ ) );
-			$this->define( 'KP_PFREE_BASENAME', plugin_basename( __FILE__ ) );
-		}
-		 
-		public function define( $name, $value ) {
-			if ( ! defined( $name ) ) {
-				define( $name, $value );
-			}
-		}
-		 
-		public function load_text_domain() {
-			load_plugin_textdomain( 'b-pinterest-feed', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-		}
-		 
-		public function add_pinterest_plugin_action_links( $links, $file ) {
-			if ( KP_PFREE_BASENAME === $file ) {
-				$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', 'https://bplugins.com/products/my-social-feeds/#pricing', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'b-pinterest-feed' ) );
+
+		/**
+		 * Loads the plugin files.
+		 */
+		public static function load() {
+			if ( self::pro_is_running() ) {
+				add_filter( 'plugin_row_meta', array( __CLASS__, 'pro_running_row_meta' ), 10, 2 );
+				return;
 			}
 
-			return $links;
-		}
-		 
-		function after_pinterest_free_row_meta( $plugin_meta, $file ) {
-			if ( KP_PFREE_BASENAME === $file ) {
-				$plugin_meta[] = '<a href="https://bplugins.com/products/my-social-feeds/#demos" target="_blank">' . __( 'Live Demo', 'b-pinterest-feed' ) . '</a>';
-			}
-			return $plugin_meta;
-		}
-		 
-		function autoload( $class ) {
-			$name = explode( '_', $class );
-			if ( isset( $name[2] ) ) {
-				$class_name = strtolower( $name[2] );
-				$filename   = KP_PFREE_PATH . '/class/' . $class_name . '.php';
+			require_once BPFEED_DIR . 'includes/class-bpfeed-post-type.php';
+			require_once BPFEED_DIR . 'includes/class-bpfeed-shortcode.php';
 
-				if ( file_exists( $filename ) ) {
-					require_once $filename;
-				}
+			new BPFEED_Post_Type();
+			new BPFEED_Shortcode();
+
+			if ( is_admin() ) {
+				// Codestar Framework (bPlugins build, see readme): builds the feed settings box and the Settings page.
+				require_once BPFEED_DIR . 'vendor/codestar-framework/codestar-framework.php';
+				require_once BPFEED_DIR . 'includes/admin/class-bpfeed-admin.php';
+				require_once BPFEED_DIR . 'includes/admin/class-bpfeed-meta-box.php';
+				require_once BPFEED_DIR . 'includes/admin/class-bpfeed-settings-page.php';
+
+				new BPFEED_Admin();
+				new BPFEED_Meta_Box();
+				new BPFEED_Settings_Page();
 			}
 		}
-		 
-		function instantiate() {
-			$this->pinterest = KP_PFREE_Pinterest::getInstance();
 
-			do_action( 'kp_pfree_pinterest', $this );
-		}
-		 
-		function page() {
-			$this->router = KP_PFREE_Router::instance();
-			return $this->router;
-		}
-		 
-		function includes() {
-			$this->page()->kp_pfree_function();
-			$this->router->includes();
-		}
-		 
-		function add_shortcode_column($defaults) {
-			$defaults['shortcode'] = __( 'Shortcode', 'b-pinterest-feed' );
-			return $defaults;
-		}
-		 
-		function add_pinterest_extra_column( $column, $post_id ) {
-
-			switch ( $column ) {
-
-				case 'shortcode':
-					$column_field = '<input type="text" onClick="this.select();" readonly="readonly" value="[pinterest ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
-					echo $column_field;
-					break;
-				default:
-					break;
-
-			} // end switch
-		}
-		
-		function redirect_help_page( $plugin ) {
-			if ( KP_PFREE_BASENAME === $plugin ) {
-				exit( wp_redirect( admin_url( 'edit.php?post_type=kpp_pinterest&page=pfree_help' ) ) );
+		/**
+		 * Explains on the Plugins screen why this plugin is idle.
+		 *
+		 * @param array  $meta Plugin row meta.
+		 * @param string $file Plugin file.
+		 * @return array
+		 */
+		public static function pro_running_row_meta( $meta, $file ) {
+			if ( BPFEED_BASENAME === $file ) {
+				$meta[] = esc_html__( 'Your Pinterest feeds are shown by My Social Feeds Pro while it is active.', 'b-pinterest-feed' );
 			}
+			return $meta;
 		}
 	}
-	new KP_Pinterest_FREE();
+
+	BPFEED_Plugin::init();
 }
-
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/framework/framework.php';
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/pinterest-settings.php';
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/pinterest-metaboxs.php';
-
- 
-
-			 

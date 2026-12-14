@@ -1,0 +1,44 @@
+/* Feeds for Pinterest: admin styles, loaded on this plugin's screens only. */
+
+/* Shortcode fields */
+.bpfeed-shortcode {
+	font-family: Consolas, Monaco, monospace;
+}
+
+.column-shortcode .bpfeed-shortcode {
+	width: 100%;
+	max-width: 220px;
+}
+
+/* Help page */
+.bpfeed-help__intro {
+	font-size: 15px;
+	max-width: 720px;
+}
+
+.bpfeed-help__card {
+	max-width: 960px;
+	margin-top: 20px;
+	padding: 4px 20px 20px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.bpfeed-help__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 20px;
+	max-width: 1002px;
+}
+
+.bpfeed-help__grid .bpfeed-help__card {
+	padding-top: 20px;
+	text-align: center;
+}
+
+.bpfeed-help__grid .dashicons {
+	width: 32px;
+	height: 32px;
+	font-size: 32px;
+	color: #2271b1;
+}
