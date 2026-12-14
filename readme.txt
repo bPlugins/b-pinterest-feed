@@ -62,6 +62,8 @@ The Help page and the readme link to a tutorial video on YouTube. It is only a l
 
 All of this plugin's own JavaScript and CSS is shipped as readable source with no build step: `public/assets/js/feed.js`, `public/assets/js/justified.js`, `public/assets/css/style.css`, `admin/assets/js/admin.js` and `admin/assets/css/admin.css`.
 
+The plugin's source code is also public on GitHub: [github.com/bPlugins/b-pinterest-feed](https://github.com/bPlugins/b-pinterest-feed). This release is tag [v1.2.0](https://github.com/bPlugins/b-pinterest-feed/tree/v1.2.0).
+
 The plugin includes these libraries in `public/assets/vendor/`, unchanged except that the source-map comment was removed from `swiper-bundle.min.js` and the build marker comment from `justified-gallery.css`. Each folder also holds the library's license.
 
 * **Swiper 14.5.0** (MIT) for the Carousel layout: `swiper/swiper-bundle.min.js` and `swiper/swiper-bundle.min.css`. Source: [github.com/nolimits4web/swiper, tag v14.5.0](https://github.com/nolimits4web/swiper/tree/v14.5.0). The files are the `swiper-bundle.min.*` files of the [swiper npm package](https://www.npmjs.com/package/swiper/v/14.5.0).
