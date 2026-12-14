@@ -66,9 +66,9 @@ The plugin's source code is also public on GitHub: [github.com/bPlugins/b-pinter
 
 The plugin includes these libraries in `public/assets/vendor/`, unchanged except that the source-map comment was removed from `swiper-bundle.min.js` and the build marker comment from `justified-gallery.css`. Each folder also holds the library's license.
 
-* **Swiper 14.5.0** (MIT) for the Carousel layout: `swiper/swiper-bundle.min.js` and `swiper/swiper-bundle.min.css`. Source: [github.com/nolimits4web/swiper, tag v14.5.0](https://github.com/nolimits4web/swiper/tree/v14.5.0). The files are the `swiper-bundle.min.*` files of the [swiper npm package](https://www.npmjs.com/package/swiper/v/14.5.0).
-* **Justified Gallery 4.0.2** (MIT) for the Justified layout: `justified-gallery/justified-gallery.js` and `justified-gallery/justified-gallery.css`. Source: [github.com/miromannino/Justified-Gallery, tag 4.0.2](https://github.com/miromannino/Justified-Gallery/tree/4.0.2). The files are the `dist` files of the [justified-gallery npm package](https://www.npmjs.com/package/justified-gallery/v/4.0.2).
-* **MiniMasonry 1.3.2** (MIT) for the Masonry layout: `minimasonry/minimasonry.min.js`. Source: [github.com/Spope/MiniMasonry.js, tag v1.3.2](https://github.com/Spope/MiniMasonry.js/tree/v1.3.2) (`src/minimasonry.js`). The file is `build/minimasonry.min.js` of the [minimasonry npm package](https://www.npmjs.com/package/minimasonry/v/1.3.2).
+* **Swiper 14.5.0** (MIT) for the Carousel layout: `swiper/swiper-bundle.min.js` and `swiper/swiper-bundle.min.css`. Source: [github.com/nolimits4web/swiper, tag v14.5.0](https://github.com/nolimits4web/swiper/tree/v14.5.0). The files are the `swiper-bundle.min.*` files of the swiper npm package.
+* **Justified Gallery 4.0.2** (MIT) for the Justified layout: `justified-gallery/justified-gallery.js` and `justified-gallery/justified-gallery.css`. Source: [github.com/miromannino/Justified-Gallery, tag 4.0.2](https://github.com/miromannino/Justified-Gallery/tree/4.0.2). The files are the `dist` files of the justified-gallery npm package.
+* **MiniMasonry 1.3.2** (MIT) for the Masonry layout: `minimasonry/minimasonry.min.js`. Source: [github.com/Spope/MiniMasonry.js, tag v1.3.2](https://github.com/Spope/MiniMasonry.js/tree/v1.3.2) (`src/minimasonry.js`). The file is `build/minimasonry.min.js` of the minimasonry npm package.
 
 To rebuild a library file, run `npm pack <package>@<version>` and copy the file named above from the package.
 
