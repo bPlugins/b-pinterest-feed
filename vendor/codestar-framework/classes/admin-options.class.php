@@ -214,17 +214,26 @@ if ( ! class_exists( 'CSF_Options' ) ) {
         return false;
       }
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-      $response  = ( $ajax && ! empty( $_POST['data'] ) && is_string( $_POST['data'] ) ) ? json_decode( trim( wp_unslash( $_POST['data'] ) ), true ) : $_POST; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing -- nonce verified and fields sanitized below.
-      $response  = is_array( $response ) ? $response : array();
+      $noncekey  = 'csf_options_nonce'. $this->unique;
+
+      // Read only the keys this form sends, never the whole $_POST. Field values are unslashed and sanitized one by one below.
+      if ( $ajax ) {
+        $decoded  = ( isset( $_POST['data'] ) && is_string( $_POST['data'] ) ) ? json_decode( trim( wp_unslash( $_POST['data'] ) ), true ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- JSON of the form; the nonce inside it is verified below and each field is sanitized below.
+        $response = is_array( $decoded ) ? $decoded : array();
+      } else {
+        $response = array();
+        foreach ( array( $noncekey, $this->unique, 'csf_transient', 'csf_import_data' ) as $key ) {
+          if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is read from here and verified below.
+            $response[ $key ] = $_POST[ $key ]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing -- nonce and transient are sanitized next; field values and import data are unslashed and sanitized below.
+          }
+        }
+      }
 
       // Set variables.
       $data      = array();
-      $noncekey  = 'csf_options_nonce'. $this->unique;
-      $nonce     = ( ! empty( $response[$noncekey] ) ) ? $response[$noncekey] : '';
-      $options   = ( ! empty( $response[$this->unique] ) ) ? $response[$this->unique] : array();
-      $transient = ( ! empty( $response['csf_transient'] ) ) ? $response['csf_transient'] : array();
+      $nonce     = ( isset( $response[$noncekey] ) && is_string( $response[$noncekey] ) ) ? sanitize_text_field( wp_unslash( $response[$noncekey] ) ) : '';
+      $options   = ( ! empty( $response[$this->unique] ) && is_array( $response[$this->unique] ) ) ? $response[$this->unique] : array();
+      $transient = ( ! empty( $response['csf_transient'] ) && is_array( $response['csf_transient'] ) ) ? map_deep( wp_unslash( $response['csf_transient'] ), 'sanitize_text_field' ) : array();
 
       if ( wp_verify_nonce( $nonce, 'csf_options_nonce' ) ) {
 
@@ -233,8 +242,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
         if ( ! $ajax && ! empty( $response[ 'csf_import_data' ] ) ) {
 
-          // XSS ok.
-          // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
+          // Decoded here; every imported field is sanitized in the loop below.
           $import_data  = is_string( $response[ 'csf_import_data' ] ) ? json_decode( wp_unslash( trim( $response[ 'csf_import_data' ] ) ), true ) : null;
           $options      = ( is_array( $import_data ) && ! empty( $import_data ) ) ? $import_data : array();
           $importing    = true;

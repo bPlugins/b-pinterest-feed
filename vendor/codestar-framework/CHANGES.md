@@ -53,7 +53,8 @@ The Chosen, Chosen Order and Interdependencies licence lines were missing and ar
 
 ## Changes in the copy shipped with Feeds for Pinterest (b-pinterest-feed)
 
-This copy is bpl-codestar `v2.3.1-bpl.2` with two changes made in this plugin only:
+This copy is bpl-codestar `v2.3.1-bpl.2` with three changes made in this plugin only:
 
 - **Text domain:** every translatable string uses the plugin's text domain `b-pinterest-feed` instead of `csf` (73 places in 10 files: the gettext calls, `load_textdomain()` in `classes/setup.class.php`, and the `Text Domain` header of `codestar-framework.php`). The style and script handles `csf`, `csf-plugins` and the `csf_vars` object are names, not text domains, and are unchanged.
 - **Translations:** the `languages/` folder (Codestar's own `csf` translations, last updated for 2.2.1) is removed. Its strings now use the plugin's text domain, so they are translated with the plugin on translate.wordpress.org; `load_textdomain()` finds no file and returns without loading anything.
+- **Saving the options page:** `CSF_Options::set_options()` in `classes/admin-options.class.php` no longer takes the whole `$_POST`. A normal save reads only the four keys the form sends (the nonce, the option array, `csf_transient` and `csf_import_data`); an AJAX save reads only `data`. The nonce is unslashed and sanitized before `wp_verify_nonce()`, `csf_transient` is unslashed and sanitized, and the option array and transient must be arrays. Field values are still unslashed and sanitized field by field, as before. The capability check runs first, as in bpl-codestar.

@@ -6,8 +6,8 @@ Requires at least: 6.5
 Tested up to: 7.2
 Stable tag: 1.2.0
 Requires PHP: 7.4
-License: GPLv3 or later
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Show the latest pins of a public Pinterest board as a grid, masonry, carousel or justified gallery, with a shortcode.
 
@@ -76,7 +76,7 @@ To rebuild a library file, run `npm pack <package>@<version>` and copy the file 
 * **Folder:** `vendor/codestar-framework/`
 * **Source:** Premium edition from https://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework), modified and maintained by bPlugins (build v2.3.1-bpl.2), which applies security and compatibility fixes to it. The unminified source ships in the folder, and `vendor/codestar-framework/CHANGES.md` lists every change from upstream.
 * **License:** GPLv2 – https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md
-* **Changes in this copy:** Font Awesome 7.3.1 ships locally instead of loading from a CDN; remote web fonts are not loaded; handlers check capability and nonce; output is escaped where it is printed; assets load only on screens with its fields. Map, typography, code editor, icon and link fields, the welcome page and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. Also left out in this plugin: accordion, background, backup, callback, checkbox, color_group, content, date, datetime, dimensions, fieldset, gallery, group, heading, image_select, link_color, media, notice, palette, radio, repeater, slider, sortable, sorter, spacing, subheading, submessage, tabbed, textarea, upload and wp_editor. In this plugin, its strings use the plugin's text domain `b-pinterest-feed` instead of `csf` (see the end of `CHANGES.md`).
+* **Changes in this copy:** Font Awesome 7.3.1 ships locally instead of loading from a CDN; remote web fonts are not loaded; handlers check capability and nonce; output is escaped where it is printed; assets load only on screens with its fields. Map, typography, code editor, icon and link fields, the welcome page and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. Also left out in this plugin: accordion, background, backup, callback, checkbox, color_group, content, date, datetime, dimensions, fieldset, gallery, group, heading, image_select, link_color, media, notice, palette, radio, repeater, slider, sortable, sorter, spacing, subheading, submessage, tabbed, textarea, upload and wp_editor. In this plugin, its strings use the plugin's text domain `b-pinterest-feed` instead of `csf`, and its options page reads only the form's own keys from `$_POST` (see the end of `CHANGES.md`).
 * **Bundled in it:** flatpickr 4.6.13, Chosen 1.8.7, Chosen Order 1.2.1, ajax-chosen, jQuery Interdependencies (all MIT), jQuery serializeObject 2.5.0 (BSD), Font Awesome Free 7.3.1 (CC BY 4.0, SIL OFL 1.1, MIT). Readable source: `vendor/codestar-framework/assets/js/plugins.js` (flatpickr, Chosen and the jQuery plugins, unminified); [Font Awesome 7.3.1](https://github.com/FortAwesome/Font-Awesome/tree/7.3.1), [flatpickr 4.6.13](https://github.com/flatpickr/flatpickr/tree/v4.6.13) and [Chosen 1.8.7](https://github.com/harvesthq/chosen/tree/v1.8.7) on GitHub.
 
 == Installation ==
